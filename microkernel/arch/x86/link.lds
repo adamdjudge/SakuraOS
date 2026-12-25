@@ -5,26 +5,33 @@ ENTRY(_entry)
 SECTIONS
 {
     . = 0x100000;
-    __kernel_base = .;
+    __kernel_base_phys = .;
 
-    .text :
+    .entry :
     {
         *(.multiboot)
+        *(.entry.text)
+    }
+
+    . += 0xC0000000;
+
+    .text : AT (ADDR(.text) - 0xC0000000)
+    {
         *(.text)
     }
 
-    .rodata :
+    .rodata : AT (ADDR(.rodata) - 0xC0000000)
     {
         *(.rodata)
     }
 
-    .data ALIGN(4K) :
+    .data ALIGN(4K) : AT (ADDR(.data) - 0xC0000000)
     {
         __kernel_rw = .;
         *(.data)
     }
 
-    .bss :
+    .bss : AT (ADDR(.bss) - 0xC0000000)
     {
         __kernel_bss = .;
         *(.bss)
