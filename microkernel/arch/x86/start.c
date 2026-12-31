@@ -9,10 +9,15 @@ extern char cpuid_vendor[];
 extern char cpuid_brand[];
 extern unsigned short cpuid_base_freq;
 
+extern void gdt_init();
+extern void tss_init();
 extern void uart_init(unsigned int baudrate);
 
 void start(unsigned int multiboot_magic, unsigned int multiboot_info)
 {
+    gdt_init();
+    tss_init();
+
     uart_init(9600);
     debug("Starting SakuraOS kernel...");
     debug("Compiled %s %s", __DATE__, __TIME__);

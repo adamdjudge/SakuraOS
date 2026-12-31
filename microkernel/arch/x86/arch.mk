@@ -7,6 +7,8 @@ ASFLAGS = -f elf32
 
 ARCH_OBJS = entry.o \
             start.o \
+			gdt.o \
+			tss.o \
 		    io.o \
 		    uart.o
 
